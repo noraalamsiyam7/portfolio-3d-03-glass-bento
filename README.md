@@ -1,20 +1,38 @@
-# Portfolio 3D 03 — Glass Bento 3D
+# Portfolio Demo 03 — iOS Phone Home Screen
 
-Serial **03** of 10 creative 3D animated portfolio demos, created after live portfolio research (award sites, Bangladesh examples, social/YouTube tactics). Published so each demo can be opened and checked one by one.
+Serial **03** of the portfolio demo series. **This redesign completely replaces the previous same-template (Glass Bento) version** — new concept, new layout, new interaction model. Local only; not published by this task.
 
-## Demo details
-- **Demo person:** Tanvir Hasan — Product Designer, Dhaka, Bangladesh *(fictional demo details)*
-- **Concept:** Glass Bento 3D · animated 3D canvas scene (`bento`), orbit rings, pointer parallax, 3D tilt cards, scroll reveal
-- **Palette:** background `#0b1020`, accent `#a78bfa`, accent 2 `#22d3ee`
-- **Sections:** Hero with availability + WhatsApp CTA, stats, selected work (problem → outcome), services, 4-step process, FAQ, final CTA, sticky mobile WhatsApp/Work bar
-- **Rules built in:** mobile-first, no loader, no fake proof (all outcomes labelled demo), reduced-motion support, 48px tap targets, no external images/fonts to slow mobile data
+## Concept
+- **NEW concept name:** iOS Phone Home Screen
+- **Platform / vibe:** Light iOS home screen — pastel wallpaper gradient, frosted-glass widgets, SF-like system font, rounded squircle app icons, fixed dock. Feels like unlocking the designer's own phone.
+- **Demo person:** Tanvir Hasan, product designer, Dhaka — **fictional, clearly labelled DEMO**.
 
-## Run / check
-Open `index.html` in any browser, or use the GitHub Pages link for this repo. Test at phone width first, then desktop.
+## 3D scene
+- Custom canvas 3D projection (no external assets/CDN, works offline): rotating **glass phone slab** (lit faces, mini app grid on screen, gloss reflection sweep, soft floor shadow) with **floating app tiles orbiting in depth** (back tiles render behind the slab, front tiles in front).
+- Pointer/touch tilt. **DPR capped at 2** for crisp high-resolution rendering without draining mobile GPUs; fewer orbiting tiles on small screens (8 vs 14).
+- `prefers-reduced-motion`: single static frame, no animation loop.
+- Hero canvas fills its card on desktop and phone (`clamp(320px,58vw,460px)` height, 100% width) — no clipping, tiny visual, or empty gap.
 
-## Make it a real client portfolio
-1. Replace demo name, role, city, photo, services, projects and outcomes with real, permitted details.
-2. Replace the WhatsApp placeholder with the client's real `wa.me` link with a prefilled message.
-3. Add real testimonials/logos only with permission; label concept work as concept.
-4. Set domain, SEO title/description, OG share image, analytics and Search Console.
-5. QA: every button/form, slow 4G, Bangla text if used, contrast, keyboard focus, share preview in WhatsApp/Facebook.
+## Modules
+- CSS status bar (live JS clock, 5G, signal bars, battery) — sticky
+- Greeting widget + calendar widget (live date) + weather-style widget + demo-stats widget
+- App-icon grid: 12 gradient apps (projects/services); tap scrolls to its section + toast
+- Wallpaper switcher (3 gradient wallpapers)
+- Notification banners as testimonials (dismissible)
+- Featured apps (4 demo case studies), Services, About + Skills chips, Pricing, Contact
+- Fixed bottom dock with 4 apps (Home / Work / WhatsApp / Contact)
+
+## Interaction
+Live clock/date, wallpaper switching, notification dismiss, app-tap toast + smooth scroll, 3D tilt. WhatsApp CTA is a placeholder: `href="#contact"` labelled "add real number".
+
+## Phone rules
+Viewport meta with `viewport-fit=cover`; no horizontal overflow/clipping at 360–390px (`overflow-x:hidden/clip`, fluid grids, 4-col app grid); 16px+ body; 48px+ tap targets (apps 92px, dock 64px, buttons 52px+, wallpaper dots 48px); sticky status bar + fixed dock CTA; `prefers-reduced-motion` support; no external assets/fonts/images — CSS/SVG/canvas only.
+
+## Replace-demo checklist
+- [ ] Real name, photo/avatar, bio, city, availability
+- [ ] Real projects, screenshots, links, verified results (remove demo stats)
+- [ ] Real testimonials with permission
+- [ ] Real pricing, services, skills
+- [ ] Real WhatsApp `wa.me` link + email (replace `#contact` placeholders)
+- [ ] SEO title/description, OG image, domain, analytics
+- [ ] QA at 360/390px + desktop, slow 4G, share preview

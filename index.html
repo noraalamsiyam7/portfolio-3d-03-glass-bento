@@ -1,85 +1,159 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tanvir Hasan — Product Designer | Portfolio 3D 03 Glass Bento 3D (Demo)</title>
-<meta name="description" content="Demo portfolio 03: Glass Bento 3D. I turn messy product ideas into clean interfaces users understand in seconds.">
-<meta property="og:title" content="Tanvir Hasan — Product Designer"><meta property="og:description" content="I turn messy product ideas into clean interfaces users understand in seconds."><meta property="og:type" content="website">
-<style>:root{--bg:#0b1020;--panel:rgba(255,255,255,.09);--ink:#ffffff;--muted:#c3cbe8;--accent:#a78bfa;--accent2:#22d3ee;--font:Inter,system-ui,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);overflow-x:hidden}
-a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
-header{position:fixed;inset:0 0 auto;z-index:20;backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}.logo{font-weight:900;letter-spacing:.02em}.logo b{color:var(--accent)}
-.links{display:flex;gap:20px;font-size:15px;color:var(--muted)}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#08110a;font-weight:800;border:0;box-shadow:0 14px 34px color-mix(in srgb,var(--accent) 38%,transparent)}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);box-shadow:none}
-.hero{min-height:100svh;display:grid;align-items:center;padding:118px 0 72px;position:relative;isolation:isolate}
-#scene{position:absolute;inset:0;width:100%;height:100%;z-index:-2;opacity:.95}.hero:after{content:'';position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(transparent,var(--bg));z-index:-1}
-.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:8px 13px;border-radius:999px;background:var(--panel);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);color:var(--muted);font-size:14px}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 18px var(--accent)}
-h1{font-size:clamp(44px,8vw,96px);line-height:.95;margin:22px 0 16px;letter-spacing:-.04em;max-width:900px}h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:clamp(18px,2.4vw,24px);line-height:1.55;color:var(--muted);max-width:720px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:42px;max-width:760px}.stat,.card{background:var(--panel);border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);border-radius:22px;padding:20px;backdrop-filter:blur(14px)}
-.stat strong{font-size:30px;display:block}.stat span,.card p{color:var(--muted);line-height:1.6}
-section{padding:84px 0}h2{font-size:clamp(32px,5vw,56px);letter-spacing:-.03em;margin:0 0 14px}.sub{color:var(--muted);font-size:18px;line-height:1.65;max-width:760px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}.card{transform-style:preserve-3d;transition:transform .35s ease,border-color .35s}.card:hover{transform:perspective(900px) rotateX(4deg) rotateY(-5deg) translateY(-6px);border-color:var(--accent)}
-.thumb{height:170px;border-radius:16px;margin-bottom:18px;background:radial-gradient(circle at 25% 20%,var(--accent),transparent 34%),radial-gradient(circle at 80% 30%,var(--accent2),transparent 38%),linear-gradient(135deg,color-mix(in srgb,var(--accent) 55%,#111),color-mix(in srgb,var(--accent2) 55%,#111));position:relative;overflow:hidden}
-.thumb:after{content:attr(data-n);position:absolute;right:16px;bottom:8px;font-size:64px;font-weight:900;color:rgba(255,255,255,.35)}
-.tag{display:inline-block;padding:6px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);font-size:13px;font-weight:700}
-.process{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}.step{padding:20px;border-radius:20px;background:var(--panel);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}.step b{color:var(--accent);font-size:28px}
-.faq details{background:var(--panel);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:16px;padding:18px 20px;margin-top:12px}.faq summary{cursor:pointer;font-weight:800;min-height:28px}.faq p{color:var(--muted);line-height:1.65}
-.cta{text-align:center;padding:56px 24px;border-radius:30px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 28%,var(--panel)),color-mix(in srgb,var(--accent2) 24%,var(--panel)));border:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
-footer{padding:34px 0 96px;color:var(--muted);border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
-.stickybar{display:none}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
-@media(max-width:820px){.links{display:none}.grid,.process{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat{padding:13px}.stat strong{font-size:21px}.stat span{font-size:12px}section{padding:60px 0}.stickybar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:12px;right:12px;bottom:12px;z-index:30}.stickybar a{min-height:52px;display:grid;place-items:center;border-radius:16px;font-weight:900;background:var(--accent);color:#08110a}.stickybar a:last-child{background:var(--panel);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 24%,transparent);backdrop-filter:blur(14px)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
-</style></head>
-<body>
-<header><div class="wrap"><nav><a class="logo" href="#top">Tanvir<b>.</b> <small>#03</small></a><div class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#faq">FAQ</a></div><a class="btn" href="#contact">WhatsApp</a></nav></div></header>
-<main id="top">
-<section class="hero"><canvas id="scene" data-scene="bento" aria-hidden="true"></canvas><div class="wrap">
-<span class="eyebrow"><span class="dot"></span> Available for new projects · Dhaka, Bangladesh · Demo #03 Glass Bento 3D</span>
-<h1>Tanvir Hasan<br><span class="grad">Product Designer</span></h1>
-<p class="lead">I turn messy product ideas into clean interfaces users understand in seconds.</p>
-<div class="actions"><a class="btn" href="#contact">Start on WhatsApp</a><a class="btn ghost" href="#work">View selected work</a></div>
-<div class="stats"><div class="stat"><strong>3+</strong><span>Demo case studies</span></div><div class="stat"><strong>48h</strong><span>Demo reply target</span></div><div class="stat"><strong>100%</strong><span>Mobile-first design</span></div></div>
-</div></section>
-<section id="work"><div class="wrap"><h2 class="reveal">Selected work</h2><p class="sub reveal">Problem → work → outcome. All names, numbers and outcomes on this page are demo placeholders — replace with real, permitted client proof before launch.</p><div class="grid"><article class="card reveal"><div class="thumb" data-n="01"></div><span class="tag">Demo case study</span><h3>Fintech App Redesign</h3><p>Onboarding simplified to 3 steps.<br><strong>Demo outcome: clearer first-run flow</strong></p></article><article class="card reveal"><div class="thumb" data-n="02"></div><span class="tag">Demo case study</span><h3>Delivery Tracking</h3><p>Live map and status timeline.<br><strong>Demo outcome: fewer support calls</strong></p></article><article class="card reveal"><div class="thumb" data-n="03"></div><span class="tag">Demo case study</span><h3>SaaS Dashboard</h3><p>Bento analytics for owners.<br><strong>Demo outcome: key numbers at a glance</strong></p></article></div></div></section>
-<section id="services"><div class="wrap"><h2 class="reveal">Services</h2><p class="sub reveal">Clear offers so visitors know exactly what they can book.</p><div class="grid"><article class="card reveal"><span class="tag">Service 1</span><h3>UI/UX Design</h3><p>Demo service description. Replace with the client's real offer, process, timeline, and starting price if they want it public.</p></article><article class="card reveal"><span class="tag">Service 2</span><h3>Design System</h3><p>Demo service description. Replace with the client's real offer, process, timeline, and starting price if they want it public.</p></article><article class="card reveal"><span class="tag">Service 3</span><h3>Prototype &amp; Testing</h3><p>Demo service description. Replace with the client's real offer, process, timeline, and starting price if they want it public.</p></article></div></div></section>
-<section id="process"><div class="wrap"><h2 class="reveal">Simple process</h2><div class="process">
-<div class="step reveal"><b>01</b><h3>Listen</h3><p>Goal, audience and deadline on WhatsApp.</p></div>
-<div class="step reveal"><b>02</b><h3>Preview</h3><p>Phone-first design preview for approval.</p></div>
-<div class="step reveal"><b>03</b><h3>Build</h3><p>Content, pages, forms and tracking.</p></div>
-<div class="step reveal"><b>04</b><h3>Launch</h3><p>Test every button, then publish and hand over.</p></div></div></div></section>
-<section id="faq"><div class="wrap faq"><h2 class="reveal">Questions</h2>
-<details class="reveal"><summary>How do I start?</summary><p>Tap WhatsApp and send your goal, deadline and any reference you like. Demo note: replace the placeholder contact with the client's real number.</p></details>
-<details class="reveal"><summary>Can I edit it myself later?</summary><p>Yes — the premium version can include an admin panel for text, photos, projects, prices and FAQ.</p></details>
-<details class="reveal"><summary>Is this a real person?</summary><p>No. This is demo portfolio #03 (Glass Bento 3D) with fictional demo details, created to choose a design direction.</p></details>
-</div></section>
-<section id="contact"><div class="wrap"><div class="cta reveal"><h2>Let's build yours</h2><p class="sub" style="margin:auto">One tap to WhatsApp, or send the form details: name, service, budget range and deadline.</p><div class="actions" style="justify-content:center"><a class="btn" href="#contact" aria-label="WhatsApp placeholder">WhatsApp (add real number)</a><a class="btn ghost" href="#work">See work again</a></div></div></div></section>
-</main>
-<footer><div class="wrap">© Demo Portfolio #03 — Glass Bento 3D · Tanvir Hasan · Dhaka, Bangladesh · Fictional demo details, replace before client launch.</div></footer>
-<div class="stickybar"><a href="#contact">WhatsApp</a><a href="#work">View Work</a></div>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tanvir Hasan — Product Designer · DEMO 03 iOS Home Screen</title>
+<meta name="description" content="Demo portfolio styled as an iOS phone home screen for a fictional product designer in Dhaka.">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;color:#172033;overflow-x:hidden;background:linear-gradient(160deg,#ffe3ec 0%,#dbeafe 38%,#d1fae5 72%,#fef3c7 100%);background-attachment:fixed}
+body.wall2{background:linear-gradient(160deg,#e0e7ff,#fce7f3 55%,#ffedd5);background-attachment:fixed}body.wall3{background:linear-gradient(160deg,#ccfbf1,#dbeafe 55%,#ede9fe);background-attachment:fixed}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.phone{max-width:560px;margin:0 auto;padding:0 16px 132px;overflow-x:clip}
+.status{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:12px 6px 8px;font-weight:700;font-size:15px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.status .right{display:flex;gap:8px;align-items:center}.bars{display:flex;gap:2px;align-items:flex-end}.bars i{display:block;width:3px;background:#172033;border-radius:2px}.bars i:nth-child(1){height:5px}.bars i:nth-child(2){height:8px}.bars i:nth-child(3){height:11px}.bars i:nth-child(4){height:14px}
+.battery{width:26px;height:13px;border:2px solid #172033;border-radius:4px;position:relative}.battery:before{content:"";position:absolute;inset:2px;width:70%;background:#22c55e;border-radius:2px}.battery:after{content:"";position:absolute;right:-6px;top:3px;width:3px;height:5px;background:#172033;border-radius:2px}
+.glass{background:rgba(255,255,255,.58);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.75);box-shadow:0 12px 32px rgba(30,41,59,.13);border-radius:28px}
+.demo{display:inline-block;background:#111827;color:#fff;font-size:12px;font-weight:800;letter-spacing:.12em;padding:5px 10px;border-radius:999px}
+.greet{padding:22px;margin-top:10px}.greet h1{font-size:clamp(32px,9vw,46px);line-height:1.05;letter-spacing:-.03em;margin:12px 0 8px}.greet p{color:#475569}.avatar{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,#2563eb,#9333ea);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;float:right}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{min-height:52px;display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:999px;font-weight:800;border:0}.btn.primary{background:#007aff;color:#fff}.btn.white{background:#fff;color:#111827}.btn.green{background:#22c55e;color:#fff;width:100%}
+.widgets{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.widget{padding:18px;min-height:150px}.widget small{font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#64748b}.widget b{font-size:30px;display:block;line-height:1.1;margin:6px 0}.widget p{color:#475569;font-size:15px}
+.cal b{color:#ef4444}.sun{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fef08a,#f59e0b);box-shadow:0 0 0 10px rgba(245,158,11,.18);margin-bottom:8px}
+.wide{grid-column:1/-1;min-height:auto}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin-top:10px}.stats b{font-size:26px}.stats span{font-size:13px;color:#64748b;display:block}
+h2{font-size:28px;letter-spacing:-.02em;margin:30px 4px 6px}.sub{color:#475569;margin:0 4px 16px}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 10px;padding:20px 14px}
+.app{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;font-size:13px;font-weight:650;line-height:1.2;min-height:92px}
+.icon{width:62px;height:62px;border-radius:17px;display:grid;place-items:center;color:#fff;font-size:26px;font-weight:900;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 18px rgba(15,23,42,.18);transition:transform .18s}.app:active .icon,.app:hover .icon{transform:scale(.92)}
+.i1{background:linear-gradient(145deg,#34d399,#059669)}.i2{background:linear-gradient(145deg,#fb7185,#e11d48)}.i3{background:linear-gradient(145deg,#38bdf8,#2563eb)}.i4{background:linear-gradient(145deg,#fbbf24,#f97316)}.i5{background:linear-gradient(145deg,#a78bfa,#7c3aed)}.i6{background:linear-gradient(145deg,#111827,#475569)}.i7{background:linear-gradient(145deg,#f472b6,#9333ea)}.i8{background:linear-gradient(145deg,#2dd4bf,#0f766e)}.i9{background:linear-gradient(145deg,#60a5fa,#1d4ed8)}.i10{background:linear-gradient(145deg,#facc15,#ca8a04)}.i11{background:linear-gradient(145deg,#4ade80,#16a34a)}.i12{background:linear-gradient(145deg,#94a3b8,#334155)}
+.dots{display:flex;justify-content:center;gap:8px;margin:14px}.dots button{width:48px;height:48px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.15)}.d1{background:linear-gradient(135deg,#fda4af,#93c5fd)}.d2{background:linear-gradient(135deg,#c7d2fe,#fbcfe8)}.d3{background:linear-gradient(135deg,#99f6e4,#bfdbfe)}
+.notify{padding:16px;margin-top:12px;display:flex;gap:12px;align-items:flex-start}.notify .icon{width:48px;height:48px;border-radius:13px;font-size:20px;flex:0 0 48px}.notify b{display:block}.notify p{color:#475569;font-size:15px}.notify time{margin-left:auto;color:#64748b;font-size:13px;white-space:nowrap}.x{min-width:48px;min-height:48px;border:0;background:transparent;font-size:20px;color:#64748b}
+.card{padding:22px;margin-top:14px}.card h3{font-size:22px;margin:8px 0}.card p{color:#475569}.tag{display:inline-block;background:#dbeafe;color:#1d4ed8;font-weight:800;font-size:12px;padding:5px 10px;border-radius:999px}
+.mock{height:170px;border-radius:22px;margin-bottom:16px;position:relative;overflow:hidden}.mock:before,.mock:after{content:"";position:absolute;border-radius:18px;background:rgba(255,255,255,.88)}.mock:before{left:18px;top:18px;width:46%;height:24px}.mock:after{left:18px;top:58px;width:70%;height:72px}.m1{background:linear-gradient(135deg,#059669,#34d399)}.m2{background:linear-gradient(135deg,#e11d48,#fb7185)}.m3{background:linear-gradient(135deg,#2563eb,#38bdf8)}.m4{background:linear-gradient(135deg,#7c3aed,#f472b6)}
+.list{list-style:none;padding:0;margin-top:12px}.list li{padding:13px 0;border-top:1px solid rgba(100,116,139,.2);display:flex;justify-content:space-between;gap:14px}.list span{color:#64748b;text-align:right}
+.price{font-size:32px;font-weight:900}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chip{background:#fff;border-radius:999px;padding:9px 13px;font-weight:700;font-size:14px}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;width:min(528px,calc(100% - 24px));display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px;border-radius:30px;background:rgba(255,255,255,.62);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.8);box-shadow:0 16px 40px rgba(15,23,42,.2)}
+.dock a{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:750;min-height:64px;justify-content:center}.dock .icon{width:52px;height:52px;border-radius:15px;font-size:22px}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:118px;z-index:50;background:#111827;color:#fff;padding:13px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;max-width:calc(100% - 32px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;color:#475569;padding:28px 8px 8px;font-size:14px}
+.scene{margin-top:14px;padding:10px;overflow:hidden}.scene canvas{display:block;width:100%;height:clamp(320px,58vw,460px);border-radius:22px;background:radial-gradient(120% 100% at 20% 0%,#fff 0%,#dbeafe 42%,#fce7f3 78%,#d1fae5 100%)}.scene figcaption{padding:12px 8px 6px;color:#475569;font-weight:650;text-align:center}
+@media(min-width:700px){.apps{grid-template-columns:repeat(6,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="phone" id="home">
+<header class="status" aria-label="Demo status bar"><span id="clock">9:41</span><span class="right"><span aria-hidden="true">5G</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="battery" aria-label="Battery demo"></span></span></header>
+<section class="glass greet"><div class="avatar" aria-hidden="true">TH</div><span class="demo">DEMO · FICTIONAL</span>
+<h1>Good day,<br>I’m Tanvir Hasan.</h1><p>Product designer in Dhaka. I turn messy ideas into clean mobile apps, websites and brands people actually enjoy using.</p>
+<div class="cta"><a class="btn primary" href="#work">Open my work ↓</a><a class="btn white" href="#contact">Book a call</a></div></section>
+<figure class="glass scene"><canvas id="scene3d" aria-label="Animated 3D glass phone with floating app tiles"></canvas><figcaption>Live 3D demo — rotating glass phone, floating app tiles, gloss sweep &amp; soft shadow. Move / touch to tilt.</figcaption></figure>
+<section class="widgets" aria-label="Widgets">
+<article class="glass widget cal"><small id="weekday">Saturday</small><b id="daynum">26</b><p id="monthline">December · Dhaka</p><p><strong>Available</strong> for 1 new project</p></article>
+<article class="glass widget"><div class="sun" aria-hidden="true"></div><small>Dhaka · Demo weather</small><b>29°</b><p>Sunny ideas, clear screens, zero clutter.</p></article>
+<article class="glass widget wide"><small>Design activity · Demo stats</small><div class="stats"><div><b>48+</b><span>Projects</span></div><div><b>6 yrs</b><span>Experience</span></div><div><b>4.9★</b><span>Client rating</span></div></div></article>
+</section>
+<h2>Tap an app</h2><p class="sub">Projects and services live here like apps on a home screen. Tap one — it scrolls to that section.</p>
+<nav class="glass apps" aria-label="App grid">
+<a class="app" href="#payapp"><span class="icon i1">৳</span>PayApp</a>
+<a class="app" href="#shopbd"><span class="icon i2">S</span>ShopBD</a>
+<a class="app" href="#health"><span class="icon i3">+</span>Health</a>
+<a class="app" href="#travel"><span class="icon i4">✈</span>Travel</a>
+<a class="app" href="#services"><span class="icon i5">◐</span>Branding</a>
+<a class="app" href="#services"><span class="icon i6">▦</span>UI Kits</a>
+<a class="app" href="#about"><span class="icon i7">☺</span>About</a>
+<a class="app" href="#skills"><span class="icon i8">✦</span>Skills</a>
+<a class="app" href="#pricing"><span class="icon i9">◆</span>Pricing</a>
+<a class="app" href="#reviews"><span class="icon i10">★</span>Reviews</a>
+<a class="app" href="#contact"><span class="icon i11">☎</span>WhatsApp</a>
+<a class="app" href="#contact"><span class="icon i12">✉</span>Contact</a>
+</nav>
+<div class="dots" aria-label="Change wallpaper"><button class="d1" data-wall="" aria-label="Wallpaper 1"></button><button class="d2" data-wall="wall2" aria-label="Wallpaper 2"></button><button class="d3" data-wall="wall3" aria-label="Wallpaper 3"></button></div>
+<section id="reviews"><h2>Notifications</h2><p class="sub">Client love, delivered like iOS banners. Demo testimonials — tap × to dismiss.</p>
+<article class="glass notify"><span class="icon i1">★</span><div><b>Messages · Demo client</b><p>“Tanvir redesigned our checkout and drop-off fell within a week. Clean, fast, no drama.”</p></div><time>now</time><button class="x" aria-label="Dismiss notification">×</button></article>
+<article class="glass notify"><span class="icon i5">♥</span><div><b>Mail · Startup founder</b><p>“He explains every screen in simple words. Our team finally agreed on one design.”</p></div><time>2h</time><button class="x" aria-label="Dismiss notification">×</button></article>
+<article class="glass notify"><span class="icon i4">✓</span><div><b>Calendar · Project done</b><p>“Delivered two days early, with a tidy Figma file our developers loved.”</p></div><time>1d</time><button class="x" aria-label="Dismiss notification">×</button></article></section>
+<section id="work"><h2>Featured apps</h2><p class="sub">Four demo case studies. Replace with real screenshots, links and results.</p>
+<article class="glass card" id="payapp"><div class="mock m1"></div><span class="tag">FINTECH · DEMO</span><h3>PayApp — send money in 3 taps</h3><p>Simplified a 9-step transfer flow into 3 clear screens with big numbers, Bangla + English labels and a receipt people can trust.</p><ul class="list"><li>Role <span>Lead product designer</span></li><li>Result (demo) <span>+32% completed transfers</span></li></ul></article>
+<article class="glass card" id="shopbd"><div class="mock m2"></div><span class="tag">E-COMMERCE · DEMO</span><h3>ShopBD — shop without the headache</h3><p>Thumb-friendly product cards, one-thumb filters and cash-on-delivery checkout designed first for low-end Android phones.</p><ul class="list"><li>Role <span>UX + UI</span></li><li>Result (demo) <span>2× mobile orders</span></li></ul></article>
+<article class="glass card" id="health"><div class="mock m3"></div><span class="tag">HEALTH · DEMO</span><h3>Health — doctor serial, made simple</h3><p>Large type, calm colours and a booking flow an elderly patient can finish without calling anyone for help.</p><ul class="list"><li>Role <span>Research + design</span></li><li>Result (demo) <span>4.9★ patient rating</span></li></ul></article>
+<article class="glass card" id="travel"><div class="mock m4"></div><span class="tag">TRAVEL · DEMO</span><h3>Travel — Cox’s Bazar in your pocket</h3><p>Hotel, bus and tour booking in one playful flow with offline tickets and clear refund rules before payment.</p><ul class="list"><li>Role <span>Product design</span></li><li>Result (demo) <span>18k demo bookings</span></li></ul></article></section>
+<section id="services"><h2>Services</h2><p class="sub">What you can hire Tanvir for.</p>
+<article class="glass card"><h3>📱 Mobile app design</h3><p>Android-first flows, design systems and developer-ready Figma — tested at 360px wide, not just on a big monitor.</p></article>
+<article class="glass card"><h3>🌐 Website &amp; landing pages</h3><p>Fast, clear pages that explain your offer in 5 seconds and push visitors to WhatsApp or checkout.</p></article>
+<article class="glass card"><h3>◐ Logo &amp; brand identity</h3><p>A simple mark, colours and type your shop, page and packaging can all share.</p></article></section>
+<section id="about"><h2>About</h2><article class="glass card"><h3>Designer, not decorator.</h3><p>Demo bio: Tanvir Hasan is a fictional product designer based in Dhaka with 6 years turning local business problems — bKash payments, COD orders, doctor serials — into screens ordinary people finish without instructions.</p>
+<div class="chips" id="skills"><span class="chip">Figma</span><span class="chip">UX research</span><span class="chip">Design systems</span><span class="chip">Prototyping</span><span class="chip">Bangla UX writing</span><span class="chip">Accessibility</span></div></article></section>
+<section id="pricing"><h2>Pricing</h2><p class="sub">Demo packages — replace with real prices.</p>
+<article class="glass card"><span class="tag">STARTER</span><p class="price">৳15,000</p><p>Landing page or 5 app screens, 2 revisions, Figma source.</p></article>
+<article class="glass card"><span class="tag">MOST POPULAR</span><p class="price">৳45,000</p><p>Full app flow up to 20 screens, design system, prototype, developer handoff call.</p></article>
+<article class="glass card"><span class="tag">BRAND + PRODUCT</span><p class="price">৳80,000</p><p>Logo, brand kit, app + website design, launch support for 30 days.</p></article></section>
+<section id="contact"><h2>Contact</h2><article class="glass card"><h3>Let’s design your next screen.</h3><p>Demo contact block. Add the real WhatsApp number, email and studio address before sharing with clients.</p>
+<div class="cta"><a class="btn green" href="#contact" data-toast="Demo only — add real WhatsApp number">WhatsApp (add real number)</a><a class="btn white" href="#home">Back to home screen ↑</a></div>
+<ul class="list"><li>Location <span>Dhaka, Bangladesh (demo)</span></li><li>Hours <span>Sat–Thu, 10am–8pm</span></li><li>Email <span>hello@example.com (demo)</span></li></ul></article></section>
+<footer>DEMO 03 · iOS Home Screen concept · All names, stats and prices are fictional.</footer>
+</div>
+<nav class="dock" aria-label="Dock">
+<a href="#home"><span class="icon i3">⌂</span>Home</a>
+<a href="#work"><span class="icon i5">▦</span>Work</a>
+<a href="#contact" data-toast="Demo only — add real WhatsApp number"><span class="icon i11">☎</span>WhatsApp</a>
+<a href="#contact"><span class="icon i2">✉</span>Contact</a></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-const c=document.getElementById('scene'),x=c.getContext('2d');let W,H,t=0,mx=.5,my=.5;const scene=c.dataset.scene;
-const accent=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
-const accent2=getComputedStyle(document.documentElement).getPropertyValue('--accent2').trim();
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let pts=Array.from({length:130},()=>({a:Math.random()*Math.PI*2,r:60+Math.random()*340,z:Math.random(),s:.4+Math.random()*1.8}));
-function size(){W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio}size();addEventListener('resize',size);
-addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight});
-function draw(){t+=reduced?0:.008;x.clearRect(0,0,W,H);const cx=W*(.68+(mx-.5)*.05),cy=H*(.46+(my-.5)*.05),d=devicePixelRatio;
- // glowing core
- let g=x.createRadialGradient(cx,cy,0,cx,cy,340*d);g.addColorStop(0,accent+'55');g.addColorStop(.55,accent2+'22');g.addColorStop(1,'transparent');x.fillStyle=g;x.beginPath();x.arc(cx,cy,340*d,0,7);x.fill();
- // orbit rings
- for(let i=0;i<4;i++){x.save();x.translate(cx,cy);x.rotate(t*(i%2?-.35:.45)+i*.7);x.scale(1,.34+i*.08);x.strokeStyle=(i%2?accent2:accent)+'88';x.lineWidth=1.4*d;x.beginPath();x.arc(0,0,(120+i*62)*d,0,7);x.stroke();x.restore()}
- // projected points by scene
- pts.forEach((p,i)=>{let px,py,sc=1;
-  if(scene==='tunnel'){p.z-=.0035;if(p.z<.02)p.z=1;let k=1/(p.z+.08);px=cx+Math.cos(p.a)*p.r*k*.32*d;py=cy+Math.sin(p.a)*p.r*k*.22*d;sc=k*.55}
-  else if(scene==='ring'){let a=p.a+t*1.4;px=cx+Math.cos(a)*300*d;py=cy+Math.sin(a)*105*d;sc=1.4+Math.sin(a)}
-  else if(scene==='cube'){let a=p.a+t;px=cx+Math.cos(a)*p.r*.8*d;py=cy+Math.sin(a*2)*p.r*.34*d;sc=1.2}
-  else{let a=p.a+t*(.5+p.s*.25);px=cx+Math.cos(a)*p.r*d;py=cy+Math.sin(a)*p.r*.42*d;sc=.7+p.s}
-  x.globalAlpha=.35+.65*Math.abs(Math.sin(t*2+i));x.fillStyle=i%3?accent:accent2;x.beginPath();x.arc(px,py,Math.max(1,p.s*sc*d),0,7);x.fill();x.globalAlpha=1});
- if(!reduced)requestAnimationFrame(draw)}draw();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.14});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-document.querySelectorAll('.card').forEach(card=>{card.addEventListener('pointermove',e=>{if(reduced)return;const r=card.getBoundingClientRect(),rx=((e.clientY-r.top)/r.height-.5)*-8,ry=((e.clientX-r.left)/r.width-.5)*10;card.style.transform=`perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`});card.addEventListener('pointerleave',()=>card.style.transform='')});
+(function(){
+"use strict";
+var clock=document.getElementById("clock"),now=new Date();
+function tick(){var d=new Date(),h=d.getHours()%12||12,m=String(d.getMinutes()).padStart(2,"0");clock.textContent=h+":"+m;}
+tick();setInterval(tick,30000);
+document.getElementById("weekday").textContent=now.toLocaleDateString("en-GB",{weekday:"long"});
+document.getElementById("daynum").textContent=now.getDate();
+document.getElementById("monthline").textContent=now.toLocaleDateString("en-GB",{month:"long",year:"numeric"})+" · Dhaka";
+var toast=document.getElementById("toast"),timer;
+function show(msg){toast.textContent=msg;toast.classList.add("show");clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove("show");},2600);}
+document.querySelectorAll("[data-toast]").forEach(function(el){el.addEventListener("click",function(){show(el.getAttribute("data-toast"));});});
+document.querySelectorAll(".dots button").forEach(function(b){b.addEventListener("click",function(){document.body.className=b.getAttribute("data-wall");show("Wallpaper changed (demo)");});});
+document.querySelectorAll(".notify .x").forEach(function(b){b.addEventListener("click",function(){b.closest(".notify").remove();show("Notification dismissed");});});
+document.querySelectorAll(".app").forEach(function(a){a.addEventListener("click",function(){show("Opening "+a.textContent.trim()+"…");});});
+})();
+</script>
+<script>
+/* Custom canvas 3D projection (no external assets). DPR capped at 2. */
+(function(){
+"use strict";
+var cv=document.getElementById("scene3d"),ctx=cv.getContext("2d");
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var W=0,H=0,DPR=1,tiltX=0,tiltY=0,t=0.6;
+var small=window.innerWidth<520;
+var tiles=[],cols=["#22c55e","#f43f5e","#3b82f6","#f59e0b","#8b5cf6","#06b6d4","#ec4899","#14b8a6","#f97316","#6366f1"];
+var nTiles=small?8:14;
+for(var i=0;i<nTiles;i++){tiles.push({a:i/nTiles*Math.PI*2,r:1.55+((i*37)%40)/100,y:-0.95+((i*53)%190)/100,c:cols[i%cols.length],s:.22+((i*29)%10)/90});}
+function resize(){DPR=Math.min(window.devicePixelRatio||1,2);var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);if(reduced)draw();}
+function rot(p,ax,ay){var x=p[0],y=p[1],z=p[2],c=Math.cos(ay),s=Math.sin(ay),x1=x*c+z*s,z1=-x*s+z*c;c=Math.cos(ax);s=Math.sin(ax);return[x1,y*c-z1*s,y*s+z1*c];}
+function proj(p){var d=5.2,f=Math.min(W,H)*0.92;var s=f/(d-p[2]);return[W/2+p[0]*s,H/2+p[1]*s,s,p[2]];}
+function poly(pts,fill,stroke){ctx.beginPath();pts.forEach(function(p,i){i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);});ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.2;ctx.stroke();}}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function draw(){
+ctx.clearRect(0,0,W,H);
+var bg=ctx.createRadialGradient(W*.3,H*.15,10,W/2,H/2,Math.max(W,H));bg.addColorStop(0,"rgba(255,255,255,.95)");bg.addColorStop(.5,"rgba(191,219,254,.55)");bg.addColorStop(1,"rgba(251,207,232,.65)");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+/* soft shadow */
+ctx.save();ctx.translate(W/2,H*.88);ctx.scale(1,.22);var sh=ctx.createRadialGradient(0,0,5,0,0,W*.34);sh.addColorStop(0,"rgba(15,23,42,.38)");sh.addColorStop(1,"rgba(15,23,42,0)");ctx.fillStyle=sh;ctx.beginPath();ctx.arc(0,0,W*.34,0,7);ctx.fill();ctx.restore();
+var ay=Math.sin(t*.55)*.62+tiltY,ax=-.14+Math.cos(t*.4)*.08+tiltX;
+var hw=.62,hh=1.18,hd=.09;
+var V=[[-hw,-hh,-hd],[hw,-hh,-hd],[hw,hh,-hd],[-hw,hh,-hd],[-hw,-hh,hd],[hw,-hh,hd],[hw,hh,hd],[-hw,hh,hd]].map(function(p){return proj(rot(p,ax,ay));});
+var faces=[{i:[0,1,2,3],z:0},{i:[0,3,7,4],z:0},{i:[1,5,6,2],z:0},{i:[3,2,6,7],z:0},{i:[0,4,5,1],z:0},{i:[4,7,6,5],z:0}];
+faces.forEach(function(f){f.z=f.i.reduce(function(a,j){return a+V[j][3];},0)/4;});faces.sort(function(a,b){return a.z-b.z;});
+/* back tiles first */
+var sorted=tiles.map(function(tile){var a=tile.a+t*.45;var p=rot([Math.cos(a)*tile.r,tile.y+Math.sin(t*1.3+tile.a*3)*.07,Math.sin(a)*tile.r*.72],ax,ay);return{tile:tile,p:proj(p)};}).sort(function(a,b){return a.p[3]-b.p[3];});
+function drawTile(o){var s=o.tile.s*o.p[2]*.62,x=o.p[0]-s/2,y=o.p[1]-s/2;ctx.save();ctx.shadowColor="rgba(15,23,42,.35)";ctx.shadowBlur=18;ctx.shadowOffsetY=8;var g=ctx.createLinearGradient(x,y,x+s,y+s);g.addColorStop(0,"#ffffff");g.addColorStop(.25,o.tile.c);g.addColorStop(1,o.tile.c);rr(x,y,s,s,s*.28);ctx.fillStyle=g;ctx.fill();ctx.shadowBlur=0;ctx.fillStyle="rgba(255,255,255,.38)";rr(x+3,y+3,s-6,s*.42,s*.22);ctx.fill();ctx.fillStyle="#fff";ctx.font="900 "+Math.round(s*.42)+"px -apple-system,Segoe UI,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("✦",o.p[0],o.p[1]+1);ctx.restore();}
+sorted.filter(function(o){return o.p[3]<0;}).forEach(drawTile);
+faces.forEach(function(f,idx){var pts=f.i.map(function(j){return V[j];});var isFront=f.i.join()==="4,7,6,5";var g=ctx.createLinearGradient(pts[0][0],pts[0][1],pts[2][0],pts[2][1]);
+if(isFront){g.addColorStop(0,"rgba(255,255,255,.96)");g.addColorStop(.45,"rgba(219,234,254,.88)");g.addColorStop(1,"rgba(196,181,253,.92)");}
+else{g.addColorStop(0,"rgba(148,163,184,.95)");g.addColorStop(1,"rgba(71,85,105,.95)");}
+poly(pts,g,"rgba(255,255,255,.9)");
+if(isFront){ctx.save();poly(pts,null,null);ctx.clip();
+/* mini app grid on screen */
+for(var r2=0;r2<4;r2++)for(var c2=0;c2<3;c2++){var u=.18+c2*.27,v=.16+r2*.19;var px=pts[0][0]+(pts[3][0]-pts[0][0])*u+(pts[1][0]-pts[0][0])*v;var py=pts[0][1]+(pts[3][1]-pts[0][1])*u+(pts[1][1]-pts[0][1])*v;var sz=Math.min(W,H)*.055;var gg=ctx.createLinearGradient(px,py,px+sz,py+sz);gg.addColorStop(0,"#fff");gg.addColorStop(.3,cols[(r2*3+c2)%cols.length]);gg.addColorStop(1,cols[(r2*3+c2)%cols.length]);rr(px-sz/2,py-sz/2,sz,sz,sz*.3);ctx.fillStyle=gg;ctx.fill();}
+/* gloss reflection sweep */
+var sweep=((t*.35)%1.6)-.3;var lg=ctx.createLinearGradient(W*sweep,0,W*(sweep+.35),H);lg.addColorStop(0,"rgba(255,255,255,0)");lg.addColorStop(.5,"rgba(255,255,255,.55)");lg.addColorStop(1,"rgba(255,255,255,0)");ctx.fillStyle=lg;ctx.fillRect(0,0,W,H);ctx.restore();}
+});
+sorted.filter(function(o){return o.p[3]>=0;}).forEach(drawTile);
+}
+function loop(){t+=0.016;draw();if(!reduced)requestAnimationFrame(loop);}
+cv.addEventListener("pointermove",function(e){var r=cv.getBoundingClientRect();tiltY=((e.clientX-r.left)/r.width-.5)*.7;tiltX=-((e.clientY-r.top)/r.height-.5)*.35;if(reduced)draw();});
+window.addEventListener("resize",resize);resize();if(reduced){draw();}else{requestAnimationFrame(loop);}
+})();
 </script></body></html>
