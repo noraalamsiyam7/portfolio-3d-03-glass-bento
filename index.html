@@ -1,159 +1,256 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Tanvir Hasan — Product Designer · DEMO 03 iOS Home Screen</title>
-<meta name="description" content="Demo portfolio styled as an iOS phone home screen for a fictional product designer in Dhaka.">
+<title>Tanvir Hasan — Product Designer · Serial 03 Deep Sea (DEMO)</title>
+<meta name="description" content="Serial 03 deep-sea ocean portfolio demo: living jellyfish follow your pointer, tap for bubble bursts, dive to -300m. Fictional demo details.">
 <style>
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;color:#172033;overflow-x:hidden;background:linear-gradient(160deg,#ffe3ec 0%,#dbeafe 38%,#d1fae5 72%,#fef3c7 100%);background-attachment:fixed}
-body.wall2{background:linear-gradient(160deg,#e0e7ff,#fce7f3 55%,#ffedd5);background-attachment:fixed}body.wall3{background:linear-gradient(160deg,#ccfbf1,#dbeafe 55%,#ede9fe);background-attachment:fixed}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+:root{--ink:#eafcff;--muted:#a9d6e8;--cyan:#22d3ee;--pink:#f472b6;--gold:#fbbf24}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.6;color:var(--ink);overflow-x:hidden;
+background:linear-gradient(180deg,#0e7490 0%,#155e8a 18%,#0b3b66 42%,#072747 68%,#03152e 88%,#010a1c 100%)}
 a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
-.phone{max-width:560px;margin:0 auto;padding:0 16px 132px;overflow-x:clip}
-.status{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:12px 6px 8px;font-weight:700;font-size:15px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.status .right{display:flex;gap:8px;align-items:center}.bars{display:flex;gap:2px;align-items:flex-end}.bars i{display:block;width:3px;background:#172033;border-radius:2px}.bars i:nth-child(1){height:5px}.bars i:nth-child(2){height:8px}.bars i:nth-child(3){height:11px}.bars i:nth-child(4){height:14px}
-.battery{width:26px;height:13px;border:2px solid #172033;border-radius:4px;position:relative}.battery:before{content:"";position:absolute;inset:2px;width:70%;background:#22c55e;border-radius:2px}.battery:after{content:"";position:absolute;right:-6px;top:3px;width:3px;height:5px;background:#172033;border-radius:2px}
-.glass{background:rgba(255,255,255,.58);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.75);box-shadow:0 12px 32px rgba(30,41,59,.13);border-radius:28px}
-.demo{display:inline-block;background:#111827;color:#fff;font-size:12px;font-weight:800;letter-spacing:.12em;padding:5px 10px;border-radius:999px}
-.greet{padding:22px;margin-top:10px}.greet h1{font-size:clamp(32px,9vw,46px);line-height:1.05;letter-spacing:-.03em;margin:12px 0 8px}.greet p{color:#475569}.avatar{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,#2563eb,#9333ea);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;float:right}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{min-height:52px;display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:999px;font-weight:800;border:0}.btn.primary{background:#007aff;color:#fff}.btn.white{background:#fff;color:#111827}.btn.green{background:#22c55e;color:#fff;width:100%}
-.widgets{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.widget{padding:18px;min-height:150px}.widget small{font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#64748b}.widget b{font-size:30px;display:block;line-height:1.1;margin:6px 0}.widget p{color:#475569;font-size:15px}
-.cal b{color:#ef4444}.sun{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fef08a,#f59e0b);box-shadow:0 0 0 10px rgba(245,158,11,.18);margin-bottom:8px}
-.wide{grid-column:1/-1;min-height:auto}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin-top:10px}.stats b{font-size:26px}.stats span{font-size:13px;color:#64748b;display:block}
-h2{font-size:28px;letter-spacing:-.02em;margin:30px 4px 6px}.sub{color:#475569;margin:0 4px 16px}
-.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 10px;padding:20px 14px}
-.app{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;font-size:13px;font-weight:650;line-height:1.2;min-height:92px}
-.icon{width:62px;height:62px;border-radius:17px;display:grid;place-items:center;color:#fff;font-size:26px;font-weight:900;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 18px rgba(15,23,42,.18);transition:transform .18s}.app:active .icon,.app:hover .icon{transform:scale(.92)}
-.i1{background:linear-gradient(145deg,#34d399,#059669)}.i2{background:linear-gradient(145deg,#fb7185,#e11d48)}.i3{background:linear-gradient(145deg,#38bdf8,#2563eb)}.i4{background:linear-gradient(145deg,#fbbf24,#f97316)}.i5{background:linear-gradient(145deg,#a78bfa,#7c3aed)}.i6{background:linear-gradient(145deg,#111827,#475569)}.i7{background:linear-gradient(145deg,#f472b6,#9333ea)}.i8{background:linear-gradient(145deg,#2dd4bf,#0f766e)}.i9{background:linear-gradient(145deg,#60a5fa,#1d4ed8)}.i10{background:linear-gradient(145deg,#facc15,#ca8a04)}.i11{background:linear-gradient(145deg,#4ade80,#16a34a)}.i12{background:linear-gradient(145deg,#94a3b8,#334155)}
-.dots{display:flex;justify-content:center;gap:8px;margin:14px}.dots button{width:48px;height:48px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.15)}.d1{background:linear-gradient(135deg,#fda4af,#93c5fd)}.d2{background:linear-gradient(135deg,#c7d2fe,#fbcfe8)}.d3{background:linear-gradient(135deg,#99f6e4,#bfdbfe)}
-.notify{padding:16px;margin-top:12px;display:flex;gap:12px;align-items:flex-start}.notify .icon{width:48px;height:48px;border-radius:13px;font-size:20px;flex:0 0 48px}.notify b{display:block}.notify p{color:#475569;font-size:15px}.notify time{margin-left:auto;color:#64748b;font-size:13px;white-space:nowrap}.x{min-width:48px;min-height:48px;border:0;background:transparent;font-size:20px;color:#64748b}
-.card{padding:22px;margin-top:14px}.card h3{font-size:22px;margin:8px 0}.card p{color:#475569}.tag{display:inline-block;background:#dbeafe;color:#1d4ed8;font-weight:800;font-size:12px;padding:5px 10px;border-radius:999px}
-.mock{height:170px;border-radius:22px;margin-bottom:16px;position:relative;overflow:hidden}.mock:before,.mock:after{content:"";position:absolute;border-radius:18px;background:rgba(255,255,255,.88)}.mock:before{left:18px;top:18px;width:46%;height:24px}.mock:after{left:18px;top:58px;width:70%;height:72px}.m1{background:linear-gradient(135deg,#059669,#34d399)}.m2{background:linear-gradient(135deg,#e11d48,#fb7185)}.m3{background:linear-gradient(135deg,#2563eb,#38bdf8)}.m4{background:linear-gradient(135deg,#7c3aed,#f472b6)}
-.list{list-style:none;padding:0;margin-top:12px}.list li{padding:13px 0;border-top:1px solid rgba(100,116,139,.2);display:flex;justify-content:space-between;gap:14px}.list span{color:#64748b;text-align:right}
-.price{font-size:32px;font-weight:900}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chip{background:#fff;border-radius:999px;padding:9px 13px;font-weight:700;font-size:14px}
-.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;width:min(528px,calc(100% - 24px));display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px;border-radius:30px;background:rgba(255,255,255,.62);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.8);box-shadow:0 16px 40px rgba(15,23,42,.2)}
-.dock a{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:750;min-height:64px;justify-content:center}.dock .icon{width:52px;height:52px;border-radius:15px;font-size:22px}
-.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:118px;z-index:50;background:#111827;color:#fff;padding:13px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;max-width:calc(100% - 32px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
-footer{text-align:center;color:#475569;padding:28px 8px 8px;font-size:14px}
-.scene{margin-top:14px;padding:10px;overflow:hidden}.scene canvas{display:block;width:100%;height:clamp(320px,58vw,460px);border-radius:22px;background:radial-gradient(120% 100% at 20% 0%,#fff 0%,#dbeafe 42%,#fce7f3 78%,#d1fae5 100%)}.scene figcaption{padding:12px 8px 6px;color:#475569;font-weight:650;text-align:center}
-@media(min-width:700px){.apps{grid-template-columns:repeat(6,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+#sea{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.rays{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;background:
+linear-gradient(105deg,transparent 42%,rgba(165,243,252,.14) 48%,transparent 54%),
+linear-gradient(98deg,transparent 58%,rgba(165,243,252,.10) 64%,transparent 70%),
+linear-gradient(112deg,transparent 24%,rgba(165,243,252,.08) 30%,transparent 36%)}
+.wrap{width:min(1120px,92%);margin:auto;position:relative;z-index:2}
+header{position:fixed;inset:0 0 auto;z-index:30;background:rgba(3,25,48,.72);backdrop-filter:blur(14px);border-bottom:1px solid rgba(125,211,252,.25)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0}
+.logo{font-weight:950}.logo b{color:var(--cyan)}
+.links{display:flex;gap:22px;color:var(--muted)}
+.btn{display:inline-flex;min-height:54px;align-items:center;justify-content:center;padding:13px 24px;border-radius:999px;border:0;font-weight:950;color:#04263b;
+background:linear-gradient(135deg,#67e8f9,#22d3ee 45%,#2dd4bf);box-shadow:0 14px 38px rgba(34,211,238,.42),inset 0 2px 0 rgba(255,255,255,.65);transition:transform .2s}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:rgba(8,47,80,.55);color:var(--ink);border:1px solid rgba(125,211,252,.55);box-shadow:none}
+.hero{min-height:100svh;display:grid;align-items:center;padding:126px 0 90px;position:relative}
+.eyebrow{display:inline-flex;gap:9px;align-items:center;padding:9px 15px;border-radius:999px;background:rgba(8,47,80,.62);border:1px solid rgba(125,211,252,.4);color:#bae6fd;font-size:14px;font-weight:750}
+.pulse{width:10px;height:10px;border-radius:50%;background:#34d399;box-shadow:0 0 16px #34d399;animation:pl 1.8s ease-in-out infinite}
+@keyframes pl{50%{transform:scale(1.45);opacity:.65}}
+h1{font-size:clamp(46px,9vw,104px);line-height:.98;letter-spacing:-.035em;margin:22px 0 16px;text-shadow:0 18px 60px rgba(0,0,0,.45)}
+h1 .wave span{display:inline-block;animation:wv 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*.09s)}
+@keyframes wv{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(-2deg)}}
+.grad{background:linear-gradient(92deg,#67e8f9,#f472b6 55%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(18px,2.4vw,23px);color:#d7f3ff;max-width:700px;line-height:1.62;text-shadow:0 4px 24px rgba(0,0,0,.5)}
+.hint{margin-top:18px;color:#bae6fd;font-size:15px}
+.actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:28px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px;max-width:780px}
+.stat{background:rgba(6,42,72,.58);border:1px solid rgba(125,211,252,.32);border-radius:20px;padding:19px;backdrop-filter:blur(10px)}
+.stat strong{font-size:31px;display:block}.stat span{color:var(--muted)}
+section{padding:88px 0;position:relative}
+.kicker{letter-spacing:.17em;text-transform:uppercase;color:var(--cyan);font-weight:950;font-size:13px}
+h2{font-size:clamp(36px,6.5vw,70px);line-height:1;letter-spacing:-.03em;margin:12px 0 16px}
+.sub{color:var(--muted);font-size:18px;max-width:740px;line-height:1.65}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
+.treasure{position:relative;border-radius:24px;padding:26px;overflow:hidden;background:linear-gradient(160deg,rgba(14,80,120,.72),rgba(4,32,60,.86));
+border:1px solid rgba(251,191,36,.42);box-shadow:0 26px 60px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .35s}
+.treasure:hover{transform:translateY(-8px) rotate(-.5deg)}
+.treasure:before{content:'';position:absolute;inset:-40% -20% auto;height:180px;background:radial-gradient(ellipse at center,rgba(251,191,36,.34),transparent 65%)}
+.chest{font-size:44px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+.tag{display:inline-block;padding:6px 11px;border-radius:999px;background:rgba(251,191,36,.16);color:#fde68a;font-size:13px;font-weight:850;margin:12px 0}
+.treasure h3{font-size:27px;margin-bottom:8px}.treasure p{color:#c4e7f5;line-height:1.65}.treasure strong{color:#fde68a}
+.timeline{margin-top:38px;border-left:3px solid rgba(34,211,238,.45);padding-left:28px}
+.dive{position:relative;padding:0 0 34px}.dive:before{content:'';position:absolute;left:-39px;top:5px;width:17px;height:17px;border-radius:50%;
+background:radial-gradient(circle at 35% 30%,#fff,#22d3ee 60%,#0369a1);box-shadow:0 0 20px rgba(34,211,238,.9)}
+.dive b{color:var(--cyan);letter-spacing:.1em}.dive h3{font-size:25px;margin:5px 0}.dive p{color:var(--muted);max-width:680px}
+.coral-strip{display:flex;gap:12px;align-items:flex-end;height:190px;margin-top:34px}
+.coral{flex:1;border-radius:60px 60px 14px 14px;position:relative;box-shadow:inset -12px 0 24px rgba(0,0,0,.28),0 18px 36px rgba(0,0,0,.35);animation:sway 5s ease-in-out infinite;transform-origin:bottom}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.coral span{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-weight:950;font-size:14px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.faq details{background:rgba(6,42,72,.6);border:1px solid rgba(125,211,252,.3);border-radius:18px;padding:19px 21px;margin-top:13px;backdrop-filter:blur(8px)}
+.faq summary{cursor:pointer;font-weight:900;min-height:30px;font-size:17px}.faq p{color:var(--muted);margin-top:9px;line-height:1.65}
+.cta{text-align:center;border-radius:30px;padding:58px 24px;position:relative;overflow:hidden;
+background:radial-gradient(ellipse at 50% -10%,rgba(251,191,36,.42),transparent 55%),linear-gradient(165deg,rgba(14,80,120,.8),rgba(2,20,42,.94));
+border:1px solid rgba(251,191,36,.55);box-shadow:0 34px 90px rgba(0,0,0,.5)}
+.cta .btn{background:linear-gradient(135deg,#fde68a,#f59e0b);box-shadow:0 16px 44px rgba(245,158,11,.5),inset 0 2px 0 rgba(255,255,255,.7);color:#3a2400}
+footer{padding:36px 0 108px;color:#7fb3cc;border-top:1px solid rgba(125,211,252,.2);position:relative;z-index:2}
+#depth{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:25;text-align:center;color:#bae6fd}
+#depth .track{width:6px;height:46vh;margin:10px auto;border-radius:99px;background:rgba(125,211,252,.22);position:relative;overflow:hidden}
+#depth .fill{position:absolute;top:0;left:0;right:0;height:0;background:linear-gradient(#67e8f9,#f472b6)}
+#depth b{font-size:15px}#depth small{display:block;letter-spacing:.14em;font-size:10px}
+.ripple{position:fixed;border:2px solid rgba(165,243,252,.9);border-radius:50%;pointer-events:none;z-index:60;transform:translate(-50%,-50%);animation:rip .85s ease-out forwards}
+@keyframes rip{from{width:12px;height:12px;opacity:1}to{width:190px;height:190px;opacity:0}}
+.spark{position:fixed;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:61;background:radial-gradient(circle,#fff7cc,#f59e0b);box-shadow:0 0 14px #fbbf24}
+.stickybar{display:none}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s,transform .75s}.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.links{display:none}#depth{display:none}.grid{grid-template-columns:1fr}}
+@media(max-width:640px){body{font-size:16px}.wrap{width:calc(100% - 36px)}
+ .actions{flex-direction:column;align-items:stretch}.actions .btn{width:100%}
+ .stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.stat strong{font-size:25px}
+ section{padding:58px 0}.hero{padding:112px 0 74px}
+ .coral-strip{height:150px}.coral span{font-size:12px}
+ .stickybar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:12px;right:12px;bottom:12px;z-index:40}
+ .stickybar a{min-height:54px;display:grid;place-items:center;border-radius:16px;font-weight:950;background:linear-gradient(135deg,#67e8f9,#2dd4bf);color:#04263b;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+ .stickybar a:last-child{background:rgba(6,42,72,.88);color:var(--ink);border:1px solid rgba(125,211,252,.5)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style></head><body>
-<div class="phone" id="home">
-<header class="status" aria-label="Demo status bar"><span id="clock">9:41</span><span class="right"><span aria-hidden="true">5G</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="battery" aria-label="Battery demo"></span></span></header>
-<section class="glass greet"><div class="avatar" aria-hidden="true">TH</div><span class="demo">DEMO · FICTIONAL</span>
-<h1>Good day,<br>I’m Tanvir Hasan.</h1><p>Product designer in Dhaka. I turn messy ideas into clean mobile apps, websites and brands people actually enjoy using.</p>
-<div class="cta"><a class="btn primary" href="#work">Open my work ↓</a><a class="btn white" href="#contact">Book a call</a></div></section>
-<figure class="glass scene"><canvas id="scene3d" aria-label="Animated 3D glass phone with floating app tiles"></canvas><figcaption>Live 3D demo — rotating glass phone, floating app tiles, gloss sweep &amp; soft shadow. Move / touch to tilt.</figcaption></figure>
-<section class="widgets" aria-label="Widgets">
-<article class="glass widget cal"><small id="weekday">Saturday</small><b id="daynum">26</b><p id="monthline">December · Dhaka</p><p><strong>Available</strong> for 1 new project</p></article>
-<article class="glass widget"><div class="sun" aria-hidden="true"></div><small>Dhaka · Demo weather</small><b>29°</b><p>Sunny ideas, clear screens, zero clutter.</p></article>
-<article class="glass widget wide"><small>Design activity · Demo stats</small><div class="stats"><div><b>48+</b><span>Projects</span></div><div><b>6 yrs</b><span>Experience</span></div><div><b>4.9★</b><span>Client rating</span></div></div></article>
-</section>
-<h2>Tap an app</h2><p class="sub">Projects and services live here like apps on a home screen. Tap one — it scrolls to that section.</p>
-<nav class="glass apps" aria-label="App grid">
-<a class="app" href="#payapp"><span class="icon i1">৳</span>PayApp</a>
-<a class="app" href="#shopbd"><span class="icon i2">S</span>ShopBD</a>
-<a class="app" href="#health"><span class="icon i3">+</span>Health</a>
-<a class="app" href="#travel"><span class="icon i4">✈</span>Travel</a>
-<a class="app" href="#services"><span class="icon i5">◐</span>Branding</a>
-<a class="app" href="#services"><span class="icon i6">▦</span>UI Kits</a>
-<a class="app" href="#about"><span class="icon i7">☺</span>About</a>
-<a class="app" href="#skills"><span class="icon i8">✦</span>Skills</a>
-<a class="app" href="#pricing"><span class="icon i9">◆</span>Pricing</a>
-<a class="app" href="#reviews"><span class="icon i10">★</span>Reviews</a>
-<a class="app" href="#contact"><span class="icon i11">☎</span>WhatsApp</a>
-<a class="app" href="#contact"><span class="icon i12">✉</span>Contact</a>
-</nav>
-<div class="dots" aria-label="Change wallpaper"><button class="d1" data-wall="" aria-label="Wallpaper 1"></button><button class="d2" data-wall="wall2" aria-label="Wallpaper 2"></button><button class="d3" data-wall="wall3" aria-label="Wallpaper 3"></button></div>
-<section id="reviews"><h2>Notifications</h2><p class="sub">Client love, delivered like iOS banners. Demo testimonials — tap × to dismiss.</p>
-<article class="glass notify"><span class="icon i1">★</span><div><b>Messages · Demo client</b><p>“Tanvir redesigned our checkout and drop-off fell within a week. Clean, fast, no drama.”</p></div><time>now</time><button class="x" aria-label="Dismiss notification">×</button></article>
-<article class="glass notify"><span class="icon i5">♥</span><div><b>Mail · Startup founder</b><p>“He explains every screen in simple words. Our team finally agreed on one design.”</p></div><time>2h</time><button class="x" aria-label="Dismiss notification">×</button></article>
-<article class="glass notify"><span class="icon i4">✓</span><div><b>Calendar · Project done</b><p>“Delivered two days early, with a tidy Figma file our developers loved.”</p></div><time>1d</time><button class="x" aria-label="Dismiss notification">×</button></article></section>
-<section id="work"><h2>Featured apps</h2><p class="sub">Four demo case studies. Replace with real screenshots, links and results.</p>
-<article class="glass card" id="payapp"><div class="mock m1"></div><span class="tag">FINTECH · DEMO</span><h3>PayApp — send money in 3 taps</h3><p>Simplified a 9-step transfer flow into 3 clear screens with big numbers, Bangla + English labels and a receipt people can trust.</p><ul class="list"><li>Role <span>Lead product designer</span></li><li>Result (demo) <span>+32% completed transfers</span></li></ul></article>
-<article class="glass card" id="shopbd"><div class="mock m2"></div><span class="tag">E-COMMERCE · DEMO</span><h3>ShopBD — shop without the headache</h3><p>Thumb-friendly product cards, one-thumb filters and cash-on-delivery checkout designed first for low-end Android phones.</p><ul class="list"><li>Role <span>UX + UI</span></li><li>Result (demo) <span>2× mobile orders</span></li></ul></article>
-<article class="glass card" id="health"><div class="mock m3"></div><span class="tag">HEALTH · DEMO</span><h3>Health — doctor serial, made simple</h3><p>Large type, calm colours and a booking flow an elderly patient can finish without calling anyone for help.</p><ul class="list"><li>Role <span>Research + design</span></li><li>Result (demo) <span>4.9★ patient rating</span></li></ul></article>
-<article class="glass card" id="travel"><div class="mock m4"></div><span class="tag">TRAVEL · DEMO</span><h3>Travel — Cox’s Bazar in your pocket</h3><p>Hotel, bus and tour booking in one playful flow with offline tickets and clear refund rules before payment.</p><ul class="list"><li>Role <span>Product design</span></li><li>Result (demo) <span>18k demo bookings</span></li></ul></article></section>
-<section id="services"><h2>Services</h2><p class="sub">What you can hire Tanvir for.</p>
-<article class="glass card"><h3>📱 Mobile app design</h3><p>Android-first flows, design systems and developer-ready Figma — tested at 360px wide, not just on a big monitor.</p></article>
-<article class="glass card"><h3>🌐 Website &amp; landing pages</h3><p>Fast, clear pages that explain your offer in 5 seconds and push visitors to WhatsApp or checkout.</p></article>
-<article class="glass card"><h3>◐ Logo &amp; brand identity</h3><p>A simple mark, colours and type your shop, page and packaging can all share.</p></article></section>
-<section id="about"><h2>About</h2><article class="glass card"><h3>Designer, not decorator.</h3><p>Demo bio: Tanvir Hasan is a fictional product designer based in Dhaka with 6 years turning local business problems — bKash payments, COD orders, doctor serials — into screens ordinary people finish without instructions.</p>
-<div class="chips" id="skills"><span class="chip">Figma</span><span class="chip">UX research</span><span class="chip">Design systems</span><span class="chip">Prototyping</span><span class="chip">Bangla UX writing</span><span class="chip">Accessibility</span></div></article></section>
-<section id="pricing"><h2>Pricing</h2><p class="sub">Demo packages — replace with real prices.</p>
-<article class="glass card"><span class="tag">STARTER</span><p class="price">৳15,000</p><p>Landing page or 5 app screens, 2 revisions, Figma source.</p></article>
-<article class="glass card"><span class="tag">MOST POPULAR</span><p class="price">৳45,000</p><p>Full app flow up to 20 screens, design system, prototype, developer handoff call.</p></article>
-<article class="glass card"><span class="tag">BRAND + PRODUCT</span><p class="price">৳80,000</p><p>Logo, brand kit, app + website design, launch support for 30 days.</p></article></section>
-<section id="contact"><h2>Contact</h2><article class="glass card"><h3>Let’s design your next screen.</h3><p>Demo contact block. Add the real WhatsApp number, email and studio address before sharing with clients.</p>
-<div class="cta"><a class="btn green" href="#contact" data-toast="Demo only — add real WhatsApp number">WhatsApp (add real number)</a><a class="btn white" href="#home">Back to home screen ↑</a></div>
-<ul class="list"><li>Location <span>Dhaka, Bangladesh (demo)</span></li><li>Hours <span>Sat–Thu, 10am–8pm</span></li><li>Email <span>hello@example.com (demo)</span></li></ul></article></section>
-<footer>DEMO 03 · iOS Home Screen concept · All names, stats and prices are fictional.</footer>
+<canvas id="sea" aria-hidden="true"></canvas><div class="rays" aria-hidden="true"></div>
+<div id="depth" aria-hidden="true"><small>SURFACE</small><div class="track"><div class="fill" id="depthFill"></div></div><b id="depthNum">0m</b><small>DEPTH</small></div>
+<header><div class="wrap"><nav><a class="logo" href="#top">tanvir<b>.</b> #03</a>
+<div class="links"><a href="#work">Treasure</a><a href="#journey">Journey</a><a href="#faq">FAQ</a></div>
+<a class="btn" href="#contact" style="min-height:52px">WhatsApp</a></nav></div></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+<span class="eyebrow"><span class="pulse"></span> Available for 1 new project · Dhaka, Bangladesh · Demo #03 Deep Sea</span>
+<h1><span class="wave" data-wave>Tanvir Hasan</span><br><span class="grad">Product Designer</span></h1>
+<p class="lead">I design calm, clear products in deep water — messy problems on the surface, simple screens underneath. Demo details only.</p>
+<p class="hint">🪼 Move your finger — the jellyfish follow. Tap anywhere — bubbles burst.</p>
+<div class="actions"><a class="btn" href="#contact">Start on WhatsApp</a><a class="btn ghost" href="#work">Dive to my work ↓</a></div>
+<div class="stats"><div class="stat"><strong>48+</strong><span>Demo projects shipped</span></div>
+<div class="stat"><strong>6 yrs</strong><span>Demo design practice</span></div>
+<div class="stat"><strong>-300m</strong><span>How deep we will dive</span></div></div>
+</div></section>
+<section id="work"><div class="wrap"><p class="kicker">-60m · Selected Work</p>
+<h2>Treasure I<br>brought up</h2>
+<p class="sub">Four demo case studies from the deep. Replace with real screenshots, links and proven results before client use.</p>
+<div class="grid">
+<article class="treasure reveal"><div class="chest">🧰</div><span class="tag">FINTECH · DEMO</span><h3>PayApp — send money in 3 taps</h3><p>A 9-step transfer flow simplified to 3 clear screens, Bangla + English, receipt people trust.<br><strong>Demo result: +32% completed transfers</strong></p></article>
+<article class="treasure reveal"><div class="chest">🛒</div><span class="tag">E-COMMERCE · DEMO</span><h3>ShopBD — shop without headache</h3><p>Thumb-friendly cards, one-thumb filters, COD checkout designed first for low-end Android phones.<br><strong>Demo result: 2× mobile orders</strong></p></article>
+<article class="treasure reveal"><div class="chest">🩺</div><span class="tag">HEALTH · DEMO</span><h3>Doctor serial, made simple</h3><p>Large type, calm colours, booking an elderly patient can finish without calling for help.<br><strong>Demo result: 4.9★ patient rating</strong></p></article>
+<article class="treasure reveal"><div class="chest">✈️</div><span class="tag">TRAVEL · DEMO</span><h3>Cox's Bazar in your pocket</h3><p>Hotel, bus and tour booking in one playful flow with offline tickets and clear refund rules.<br><strong>Demo result: 18k demo bookings</strong></p></article>
+</div></div></section>
+<section id="journey"><div class="wrap"><p class="kicker">The Descent</p>
+<h2>Journey by depth</h2>
+<div class="timeline">
+<div class="dive reveal"><b>0m · SURFACE</b><h3>Started with curiosity</h3><p>Demo: first design tools, first freelance logo, learning how people actually use phones in Bangladesh.</p></div>
+<div class="dive reveal"><b>-80m · REEF</b><h3>Product designer</h3><p>Demo: joined a startup, owned checkout and onboarding, learned to argue with data not taste.</p></div>
+<div class="dive reveal"><b>-180m · TWILIGHT</b><h3>Design systems</h3><p>Demo: built component libraries so teams ship consistent screens without redesigning buttons weekly.</p></div>
+<div class="dive reveal"><b>-300m · DEEP</b><h3>Now: calm products, deep craft</h3><p>Demo: fintech, health and commerce products that stay simple under real-world pressure.</p></div>
 </div>
-<nav class="dock" aria-label="Dock">
-<a href="#home"><span class="icon i3">⌂</span>Home</a>
-<a href="#work"><span class="icon i5">▦</span>Work</a>
-<a href="#contact" data-toast="Demo only — add real WhatsApp number"><span class="icon i11">☎</span>WhatsApp</a>
-<a href="#contact"><span class="icon i2">✉</span>Contact</a></nav>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="coral-strip" aria-hidden="true">
+<div class="coral" style="height:62%;background:linear-gradient(#f472b6,#be185d)"><span>UX</span></div>
+<div class="coral" style="height:88%;background:linear-gradient(#fb923c,#c2410c);animation-delay:-1s"><span>UI</span></div>
+<div class="coral" style="height:72%;background:linear-gradient(#a78bfa,#6d28d9);animation-delay:-2s"><span>Research</span></div>
+<div class="coral" style="height:96%;background:linear-gradient(#2dd4bf,#0f766e);animation-delay:-.5s"><span>Systems</span></div>
+<div class="coral" style="height:58%;background:linear-gradient(#facc15,#b45309);animation-delay:-3s"><span>Motion</span></div>
+</div></div></section>
+<section id="faq"><div class="wrap faq"><p class="kicker">-240m · Questions</p><h2>Before we dive</h2>
+<details class="reveal"><summary>How do we start?</summary><p>Tap WhatsApp, send your product, goal and deadline. Demo note: replace placeholder with the real number.</p></details>
+<details class="reveal"><summary>Do you design for cheap Android phones?</summary><p>Yes — demo promise: every flow tested at 360px wide on slow networks first, flagship second.</p></details>
+<details class="reveal"><summary>Is this a real person?</summary><p>No. Serial 03 Deep Sea is a fictional demo portfolio. Replace every name, number and result with real, permitted details.</p></details>
+</div></section>
+<section id="contact"><div class="wrap"><div class="cta reveal">
+<p class="kicker" style="color:#fde68a">-300m · The Treasure</p>
+<h2>Let's bring your<br>product to surface</h2>
+<p class="sub" style="margin:0 auto 26px">One WhatsApp message: what you sell, who buys it, what feels broken today.</p>
+<a class="btn" id="treasureBtn" href="#contact" style="min-height:58px;padding:16px 34px;font-size:18px">✨ Open the treasure — WhatsApp</a>
+<p style="margin-top:16px;color:#a9d6e8;font-size:14px">Demo placeholder — add real wa.me number before launch.</p>
+</div></div></section>
+</main>
+<footer><div class="wrap">© Demo Portfolio #03 — Deep Sea · Tanvir Hasan (fictional) · Dhaka · Living aquarium: jellyfish follow, tap bursts bubbles, water darkens as you dive.</div></footer>
+<div class="stickybar"><a href="#contact">WhatsApp</a><a href="#work">View Work</a></div>
 <script>
 (function(){
 "use strict";
-var clock=document.getElementById("clock"),now=new Date();
-function tick(){var d=new Date(),h=d.getHours()%12||12,m=String(d.getMinutes()).padStart(2,"0");clock.textContent=h+":"+m;}
-tick();setInterval(tick,30000);
-document.getElementById("weekday").textContent=now.toLocaleDateString("en-GB",{weekday:"long"});
-document.getElementById("daynum").textContent=now.getDate();
-document.getElementById("monthline").textContent=now.toLocaleDateString("en-GB",{month:"long",year:"numeric"})+" · Dhaka";
-var toast=document.getElementById("toast"),timer;
-function show(msg){toast.textContent=msg;toast.classList.add("show");clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove("show");},2600);}
-document.querySelectorAll("[data-toast]").forEach(function(el){el.addEventListener("click",function(){show(el.getAttribute("data-toast"));});});
-document.querySelectorAll(".dots button").forEach(function(b){b.addEventListener("click",function(){document.body.className=b.getAttribute("data-wall");show("Wallpaper changed (demo)");});});
-document.querySelectorAll(".notify .x").forEach(function(b){b.addEventListener("click",function(){b.closest(".notify").remove();show("Notification dismissed");});});
-document.querySelectorAll(".app").forEach(function(a){a.addEventListener("click",function(){show("Opening "+a.textContent.trim()+"…");});});
-})();
-</script>
-<script>
-/* Custom canvas 3D projection (no external assets). DPR capped at 2. */
-(function(){
-"use strict";
-var cv=document.getElementById("scene3d"),ctx=cv.getContext("2d");
-var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var W=0,H=0,DPR=1,tiltX=0,tiltY=0,t=0.6;
-var small=window.innerWidth<520;
-var tiles=[],cols=["#22c55e","#f43f5e","#3b82f6","#f59e0b","#8b5cf6","#06b6d4","#ec4899","#14b8a6","#f97316","#6366f1"];
-var nTiles=small?8:14;
-for(var i=0;i<nTiles;i++){tiles.push({a:i/nTiles*Math.PI*2,r:1.55+((i*37)%40)/100,y:-0.95+((i*53)%190)/100,c:cols[i%cols.length],s:.22+((i*29)%10)/90});}
-function resize(){DPR=Math.min(window.devicePixelRatio||1,2);var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);if(reduced)draw();}
-function rot(p,ax,ay){var x=p[0],y=p[1],z=p[2],c=Math.cos(ay),s=Math.sin(ay),x1=x*c+z*s,z1=-x*s+z*c;c=Math.cos(ax);s=Math.sin(ax);return[x1,y*c-z1*s,y*s+z1*c];}
-function proj(p){var d=5.2,f=Math.min(W,H)*0.92;var s=f/(d-p[2]);return[W/2+p[0]*s,H/2+p[1]*s,s,p[2]];}
-function poly(pts,fill,stroke){ctx.beginPath();pts.forEach(function(p,i){i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);});ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.2;ctx.stroke();}}
-function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
-function draw(){
-ctx.clearRect(0,0,W,H);
-var bg=ctx.createRadialGradient(W*.3,H*.15,10,W/2,H/2,Math.max(W,H));bg.addColorStop(0,"rgba(255,255,255,.95)");bg.addColorStop(.5,"rgba(191,219,254,.55)");bg.addColorStop(1,"rgba(251,207,232,.65)");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
-/* soft shadow */
-ctx.save();ctx.translate(W/2,H*.88);ctx.scale(1,.22);var sh=ctx.createRadialGradient(0,0,5,0,0,W*.34);sh.addColorStop(0,"rgba(15,23,42,.38)");sh.addColorStop(1,"rgba(15,23,42,0)");ctx.fillStyle=sh;ctx.beginPath();ctx.arc(0,0,W*.34,0,7);ctx.fill();ctx.restore();
-var ay=Math.sin(t*.55)*.62+tiltY,ax=-.14+Math.cos(t*.4)*.08+tiltX;
-var hw=.62,hh=1.18,hd=.09;
-var V=[[-hw,-hh,-hd],[hw,-hh,-hd],[hw,hh,-hd],[-hw,hh,-hd],[-hw,-hh,hd],[hw,-hh,hd],[hw,hh,hd],[-hw,hh,hd]].map(function(p){return proj(rot(p,ax,ay));});
-var faces=[{i:[0,1,2,3],z:0},{i:[0,3,7,4],z:0},{i:[1,5,6,2],z:0},{i:[3,2,6,7],z:0},{i:[0,4,5,1],z:0},{i:[4,7,6,5],z:0}];
-faces.forEach(function(f){f.z=f.i.reduce(function(a,j){return a+V[j][3];},0)/4;});faces.sort(function(a,b){return a.z-b.z;});
-/* back tiles first */
-var sorted=tiles.map(function(tile){var a=tile.a+t*.45;var p=rot([Math.cos(a)*tile.r,tile.y+Math.sin(t*1.3+tile.a*3)*.07,Math.sin(a)*tile.r*.72],ax,ay);return{tile:tile,p:proj(p)};}).sort(function(a,b){return a.p[3]-b.p[3];});
-function drawTile(o){var s=o.tile.s*o.p[2]*.62,x=o.p[0]-s/2,y=o.p[1]-s/2;ctx.save();ctx.shadowColor="rgba(15,23,42,.35)";ctx.shadowBlur=18;ctx.shadowOffsetY=8;var g=ctx.createLinearGradient(x,y,x+s,y+s);g.addColorStop(0,"#ffffff");g.addColorStop(.25,o.tile.c);g.addColorStop(1,o.tile.c);rr(x,y,s,s,s*.28);ctx.fillStyle=g;ctx.fill();ctx.shadowBlur=0;ctx.fillStyle="rgba(255,255,255,.38)";rr(x+3,y+3,s-6,s*.42,s*.22);ctx.fill();ctx.fillStyle="#fff";ctx.font="900 "+Math.round(s*.42)+"px -apple-system,Segoe UI,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("✦",o.p[0],o.p[1]+1);ctx.restore();}
-sorted.filter(function(o){return o.p[3]<0;}).forEach(drawTile);
-faces.forEach(function(f,idx){var pts=f.i.map(function(j){return V[j];});var isFront=f.i.join()==="4,7,6,5";var g=ctx.createLinearGradient(pts[0][0],pts[0][1],pts[2][0],pts[2][1]);
-if(isFront){g.addColorStop(0,"rgba(255,255,255,.96)");g.addColorStop(.45,"rgba(219,234,254,.88)");g.addColorStop(1,"rgba(196,181,253,.92)");}
-else{g.addColorStop(0,"rgba(148,163,184,.95)");g.addColorStop(1,"rgba(71,85,105,.95)");}
-poly(pts,g,"rgba(255,255,255,.9)");
-if(isFront){ctx.save();poly(pts,null,null);ctx.clip();
-/* mini app grid on screen */
-for(var r2=0;r2<4;r2++)for(var c2=0;c2<3;c2++){var u=.18+c2*.27,v=.16+r2*.19;var px=pts[0][0]+(pts[3][0]-pts[0][0])*u+(pts[1][0]-pts[0][0])*v;var py=pts[0][1]+(pts[3][1]-pts[0][1])*u+(pts[1][1]-pts[0][1])*v;var sz=Math.min(W,H)*.055;var gg=ctx.createLinearGradient(px,py,px+sz,py+sz);gg.addColorStop(0,"#fff");gg.addColorStop(.3,cols[(r2*3+c2)%cols.length]);gg.addColorStop(1,cols[(r2*3+c2)%cols.length]);rr(px-sz/2,py-sz/2,sz,sz,sz*.3);ctx.fillStyle=gg;ctx.fill();}
-/* gloss reflection sweep */
-var sweep=((t*.35)%1.6)-.3;var lg=ctx.createLinearGradient(W*sweep,0,W*(sweep+.35),H);lg.addColorStop(0,"rgba(255,255,255,0)");lg.addColorStop(.5,"rgba(255,255,255,.55)");lg.addColorStop(1,"rgba(255,255,255,0)");ctx.fillStyle=lg;ctx.fillRect(0,0,W,H);ctx.restore();}
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('[data-wave]').forEach(function(el){
+  var txt=el.textContent;el.textContent='';
+  txt.split('').forEach(function(ch,i){var s=document.createElement('span');s.textContent=ch===' '?'\u00a0':ch;s.style.setProperty('--i',i);el.appendChild(s);});
 });
-sorted.filter(function(o){return o.p[3]>=0;}).forEach(drawTile);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.14});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+var fill=document.getElementById('depthFill'),num=document.getElementById('depthNum'),rays=document.querySelector('.rays');
+function onScroll(){
+  var h=document.documentElement,p=h.scrollTop/Math.max(1,(h.scrollHeight-h.clientHeight));
+  fill.style.height=(p*100)+'%';num.textContent='-'+Math.round(p*300)+'m';
+  rays.style.opacity=String(.55-p*.45);
+  document.body.style.filter='brightness('+(1-p*.16)+')';
 }
-function loop(){t+=0.016;draw();if(!reduced)requestAnimationFrame(loop);}
-cv.addEventListener("pointermove",function(e){var r=cv.getBoundingClientRect();tiltY=((e.clientX-r.left)/r.width-.5)*.7;tiltX=-((e.clientY-r.top)/r.height-.5)*.35;if(reduced)draw();});
-window.addEventListener("resize",resize);resize();if(reduced){draw();}else{requestAnimationFrame(loop);}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+function ripple(x,y){if(reduced)return;var r=document.createElement('div');r.className='ripple';r.style.left=x+'px';r.style.top=y+'px';document.body.appendChild(r);setTimeout(function(){r.remove();},900);}
+function sparkles(x,y,n){if(reduced)return;for(var i=0;i<n;i++){var s=document.createElement('div');s.className='spark';s.style.left=x+'px';s.style.top=y+'px';document.body.appendChild(s);
+  var a=Math.random()*Math.PI*2,d=60+Math.random()*150;
+  s.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+(Math.cos(a)*d)+'px,'+(Math.sin(a)*d-70)+'px) scale(.15)',opacity:0}],{duration:750+Math.random()*450,easing:'cubic-bezier(.17,.84,.44,1)'}).onfinish=(function(el){return function(){el.remove();};})(s);}}
+document.getElementById('treasureBtn').addEventListener('click',function(e){sparkles(e.clientX,e.clientY,42);});
+var c=document.getElementById('sea'),x=c.getContext('2d'),W=0,H=0,DPR=1,t=0,running=true;
+var pointer={x:innerWidth*.72,y:innerHeight*.38,active:false};
+var jellies=[
+ {x:.72,y:.34,r:74,hue:[244,114,182],phase:0,lag:.028,homeX:.72,homeY:.34},
+ {x:.84,y:.58,r:50,hue:[167,139,250],phase:2.1,lag:.02,homeX:.84,homeY:.58},
+ {x:.58,y:.66,r:38,hue:[34,211,238],phase:4.2,lag:.036,homeX:.58,homeY:.66}
+];
+var bubbles=[],bursts=[];
+function size(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*DPR;c.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0);
+  var n=W<640?34:80;bubbles=[];
+  for(var i=0;i<n;i++)bubbles.push({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*3.4,s:.25+Math.random()*.9,w:Math.random()*6.28});
+}
+size();addEventListener('resize',size);
+addEventListener('pointermove',function(e){pointer.x=e.clientX;pointer.y=e.clientY;pointer.active=true;},{passive:true});
+addEventListener('pointerdown',function(e){
+  pointer.x=e.clientX;pointer.y=e.clientY;pointer.active=true;ripple(e.clientX,e.clientY);
+  if(reduced)return;
+  for(var i=0;i<26;i++){var a=Math.random()*Math.PI*2,sp=.6+Math.random()*2.6;
+    bursts.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1.1,r:1+Math.random()*4.5,life:1});}
+},{passive:true});
+function jelly(j){
+  var tx=(pointer.active?pointer.x/W:j.homeX),ty=(pointer.active?pointer.y/H:j.homeY);
+  var ox=(j.homeX-.72)*.55,oy=(j.homeY-.4)*.5;
+  j.x+=((tx+ox)-j.x)*j.lag;j.y+=((ty+oy)-j.y)*j.lag;
+  var cx=j.x*W+Math.sin(t*.7+j.phase)*16,cy=j.y*H+Math.sin(t*1.15+j.phase)*13;
+  var pulse=1+Math.sin(t*2.2+j.phase)*.09,R=j.r*pulse*(W<640?.72:1);
+  var col=j.hue;
+  var g=x.createRadialGradient(cx,cy,0,cx,cy,R*2.5);
+  g.addColorStop(0,'rgba('+col[0]+','+col[1]+','+col[2]+',.34)');g.addColorStop(1,'rgba('+col[0]+','+col[1]+','+col[2]+',0)');
+  x.fillStyle=g;x.beginPath();x.arc(cx,cy,R*2.5,0,7);x.fill();
+  x.lineCap='round';
+  for(var k=-3;k<=3;k++){
+    x.strokeStyle='rgba('+col[0]+','+col[1]+','+col[2]+','+(0.5-Math.abs(k)*.055)+')';
+    x.lineWidth=Math.max(1.4,R*.045);
+    x.beginPath();
+    var sx=cx+k*R*.22,sy=cy+R*.32;
+    x.moveTo(sx,sy);
+    for(var s=1;s<=4;s++){
+      var yy=sy+s*R*.52,xx=sx+Math.sin(t*2.4+j.phase+k+s*1.15)*R*.17*(s/2.4);
+      x.lineTo(xx,yy);
+    }
+    x.stroke();
+  }
+  var bg=x.createRadialGradient(cx-R*.35,cy-R*.55,R*.1,cx,cy,R*1.25);
+  bg.addColorStop(0,'rgba(255,255,255,.92)');
+  bg.addColorStop(.32,'rgba('+col[0]+','+col[1]+','+col[2]+',.78)');
+  bg.addColorStop(1,'rgba('+col[0]+','+col[1]+','+col[2]+',.16)');
+  x.fillStyle=bg;x.beginPath();
+  x.moveTo(cx-R,cy+R*.34);
+  x.bezierCurveTo(cx-R,cy-R*.95,cx-R*.42,cy-R*1.22,cx,cy-R*1.22);
+  x.bezierCurveTo(cx+R*.42,cy-R*1.22,cx+R,cy-R*.95,cx+R,cy+R*.34);
+  for(var wv=0;wv<6;wv++){var wx=cx+R-(wv+.5)*(2*R/6);x.quadraticCurveTo(wx+R/12,cy+R*.52,wx,cy+R*.34);}
+  x.closePath();x.fill();
+  x.fillStyle='rgba(255,255,255,.5)';
+  x.beginPath();x.ellipse(cx,cy-R*.34,R*.34,R*.24,0,0,7);x.fill();
+  x.fillStyle='rgba(255,255,255,.75)';
+  x.beginPath();x.ellipse(cx-R*.4,cy-R*.66,R*.17,R*.09,-.6,0,7);x.fill();
+}
+function frame(){
+  if(!running)return;
+  t+=reduced?0:.016;
+  x.clearRect(0,0,W,H);
+  for(var i=0;i<44;i++){
+    var px=(i*173.3+t*9*(1+i%3))%W,py=(i*269.7+Math.sin(t+i)*14)%H;
+    x.globalAlpha=.16+.3*Math.abs(Math.sin(t*1.4+i*1.7));
+    x.fillStyle='#a5f3fc';x.beginPath();x.arc(px,py,1.3,0,7);x.fill();
+  }
+  x.globalAlpha=1;
+  bubbles.forEach(function(b){
+    if(!reduced){b.y-=b.s;b.x+=Math.sin(t*2+b.w)*.35;if(b.y<-8){b.y=H+8;b.x=Math.random()*W;}}
+    x.strokeStyle='rgba(186,230,253,.65)';x.lineWidth=1;
+    x.beginPath();x.arc(b.x,b.y,b.r,0,7);x.stroke();
+    x.fillStyle='rgba(255,255,255,.8)';x.beginPath();x.arc(b.x-b.r*.35,b.y-b.r*.35,Math.max(.5,b.r*.28),0,7);x.fill();
+  });
+  jellies.forEach(jelly);
+  bursts=bursts.filter(function(b){return b.life>0;});
+  bursts.forEach(function(b){
+    b.x+=b.vx;b.y+=b.vy;b.vy-=.035;b.vx*=.985;b.life-=.016;
+    x.globalAlpha=Math.max(0,b.life);
+    x.strokeStyle='rgba(165,243,252,.95)';x.lineWidth=1.4;
+    x.beginPath();x.arc(b.x,b.y,b.r,0,7);x.stroke();
+    x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.arc(b.x-b.r*.35,b.y-b.r*.35,1.1,0,7);x.fill();
+    x.globalAlpha=1;
+  });
+  if(!reduced)requestAnimationFrame(frame);
+}
+frame();
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden){running=false;}
+  else if(!reduced&&!running){running=true;requestAnimationFrame(frame);}
+});
 })();
 </script></body></html>

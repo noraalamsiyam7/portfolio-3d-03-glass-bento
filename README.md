@@ -1,38 +1,32 @@
-# Portfolio Demo 03 — iOS Phone Home Screen
+# Portfolio Demo 03 — Deep Sea (Living Aquarium)
 
-Serial **03** of the portfolio demo series. **This redesign completely replaces the previous same-template (Glass Bento) version** — new concept, new layout, new interaction model. Local only; not published by this task.
+Serial **03** of the portfolio demo series. **This redesign completely replaces the iOS Phone Home Screen version** — new world, new layout, new signature interactions.
 
 ## Concept
-- **NEW concept name:** iOS Phone Home Screen
-- **Platform / vibe:** Light iOS home screen — pastel wallpaper gradient, frosted-glass widgets, SF-like system font, rounded squircle app icons, fixed dock. Feels like unlocking the designer's own phone.
+- **Concept name:** Deep Sea — Living Aquarium
+- **Platform / vibe:** A personal portfolio as a dive from the bright surface to -300m. The whole page is water: gradient deepens as you scroll, light rays fade, and three glowing jellyfish live behind the content everywhere.
 - **Demo person:** Tanvir Hasan, product designer, Dhaka — **fictional, clearly labelled DEMO**.
+- **One-of-one wow:** the jellyfish *follow your finger/cursor* like pets, every tap bursts bubbles with a ripple ring, the hero name waves letter-by-letter like water, and the treasure CTA explodes in gold sparkles. A living aquarium, not a template.
 
-## 3D scene
-- Custom canvas 3D projection (no external assets/CDN, works offline): rotating **glass phone slab** (lit faces, mini app grid on screen, gloss reflection sweep, soft floor shadow) with **floating app tiles orbiting in depth** (back tiles render behind the slab, front tiles in front).
-- Pointer/touch tilt. **DPR capped at 2** for crisp high-resolution rendering without draining mobile GPUs; fewer orbiting tiles on small screens (8 vs 14).
-- `prefers-reduced-motion`: single static frame, no animation loop.
-- Hero canvas fills its card on desktop and phone (`clamp(320px,58vw,460px)` height, 100% width) — no clipping, tiny visual, or empty gap.
+## 3D / living scene (custom canvas, no external assets/CDN)
+- **3 jellyfish** (pink / violet / cyan): pulsing gradient bells with gloss highlight + inner glow, 7 flowing sine tentacles each, radial glow halo, depth offsets. Each follows pointer/touch with its own lag, so they trail like a family.
+- Rising bubbles with highlight dots (80 desktop / 34 mobile), plankton sparkles, CSS light rays that fade with depth.
+- **Tap/click anywhere:** 26-bubble burst + expanding ripple ring.
+- **Scroll = dive:** depth meter 0m → -300m (desktop side rail, hidden on phone), page brightness + rays decrease as you descend.
+- **DPR capped at 2** (`Math.min(devicePixelRatio||1,2)`) for crisp high-resolution rendering; smaller jellyfish + fewer bubbles on phones; pause on hidden tab; `prefers-reduced-motion` = one static frame, no wave/ripple/sparkle.
 
 ## Modules
-- CSS status bar (live JS clock, 5G, signal bars, battery) — sticky
-- Greeting widget + calendar widget (live date) + weather-style widget + demo-stats widget
-- App-icon grid: 12 gradient apps (projects/services); tap scrolls to its section + toast
-- Wallpaper switcher (3 gradient wallpapers)
-- Notification banners as testimonials (dismissible)
-- Featured apps (4 demo case studies), Services, About + Skills chips, Pricing, Contact
-- Fixed bottom dock with 4 apps (Home / Work / WhatsApp / Contact)
-
-## Interaction
-Live clock/date, wallpaper switching, notification dismiss, app-tap toast + smooth scroll, 3D tilt. WhatsApp CTA is a placeholder: `href="#contact"` labelled "add real number".
+- Hero: availability pill, waving-letter name, gradient role, interaction hint, WhatsApp + dive CTAs, 3 stats
+- Selected work: 4 treasure cards (fintech / e-commerce / health / travel demo case studies) with gold glow
+- Journey timeline by depth (0m surface → -300m deep) + swaying coral skills strip
+- FAQ accordion, treasure CTA with sparkle burst, sticky mobile WhatsApp/View Work bar
 
 ## Phone rules
-Viewport meta with `viewport-fit=cover`; no horizontal overflow/clipping at 360–390px (`overflow-x:hidden/clip`, fluid grids, 4-col app grid); 16px+ body; 48px+ tap targets (apps 92px, dock 64px, buttons 52px+, wallpaper dots 48px); sticky status bar + fixed dock CTA; `prefers-reduced-motion` support; no external assets/fonts/images — CSS/SVG/canvas only.
+Viewport meta with `viewport-fit=cover`; no horizontal overflow/clipping at 360–390px (`overflow-x:hidden`, fluid grids, stats 2-col, full-width buttons); 16px+ body; 52px+ tap targets (buttons 54px, sticky bar 54px, header CTA 52px); depth meter hidden on phone; reduced-motion support; no external assets/fonts/images — CSS/canvas only.
 
 ## Replace-demo checklist
 - [ ] Real name, photo/avatar, bio, city, availability
 - [ ] Real projects, screenshots, links, verified results (remove demo stats)
-- [ ] Real testimonials with permission
-- [ ] Real pricing, services, skills
-- [ ] Real WhatsApp `wa.me` link + email (replace `#contact` placeholders)
+- [ ] Real WhatsApp `wa.me` link (replace `#contact` placeholders)
 - [ ] SEO title/description, OG image, domain, analytics
-- [ ] QA at 360/390px + desktop, slow 4G, share preview
+- [ ] QA at 360/390px + desktop, slow 4G, share preview, tap-burst + jellyfish follow on real phone
